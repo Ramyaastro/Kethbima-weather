@@ -107,6 +107,17 @@
   .advisory-text { color: #5C4500; }
   .advisory-dot { background: #9A6B00; }
   .updated { color: #5B6A5E; }
+
+  /* Temperature in the header */
+  .card-head { align-items: center; padding: 14px 16px; }
+  .head-left { gap: 12px; }
+  .head-icon { width: 44px; height: 44px; border-radius: 8px; }
+  .head-icon svg { width: 24px; height: 24px; stroke: #FFFFFF; }
+  .card-title { font-size: 12px; font-weight: 500; color: #D7E8EF; }
+  .head-temp-row { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; }
+  .head-temp { font-size: 28px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em; line-height: 1.1; }
+  .head-cond { font-size: 12px; color: #D7E8EF; }
+  .today-badge { align-self: flex-start; }
 </style>
 </head>
 <body>
@@ -114,10 +125,10 @@
 <div class="card">
   <div class="card-head">
     <div class="head-left">
-      <div class="head-icon">
+      <div class="head-icon" id="head-icon">
         <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
       </div>
-      <div class="card-title">Knuckles weather</div>
+      <div><div class="card-title">Knuckles weather</div><div class="head-temp-row"><span class="head-temp" id="head-temp">--</span><span class="head-cond" id="head-cond"></span></div></div>
     </div>
     <div class="today-badge" id="date-badge">Today</div>
   </div>
@@ -238,14 +249,11 @@ async function loadWeather() {
         </div>`
       : '';
 
+    document.getElementById('head-temp').textContent = temp + '°C';
+    document.getElementById('head-cond').textContent = weatherLabel(code);
+    document.getElementById('head-icon').innerHTML = weatherIcon(code);
+
     document.getElementById('card-content').innerHTML = `
-      <div class="main-row">
-        <div>
-          <div class="temp">${temp}°C</div>
-          <div class="condition">${weatherLabel(code)} · ${LOCATION_LABEL}</div>
-        </div>
-        <div class="weather-icon-box">${weatherIcon(code)}</div>
-      </div>
       <div class="stat-grid">
         <div class="stat-cell">
           <div class="stat-label">Rainfall (7d)</div>
